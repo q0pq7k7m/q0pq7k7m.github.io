@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六六影院_六六影院在线观看_六六影院电影电视剧免费</title>
+<meta name="description" content="六六影院是专注高清影视在线观看的平台，提供六六影院电影、电视剧、动漫综艺免费播放，界面清爽、加载迅速、多端适配。">
+<meta name="keywords" content="六六影院,六六影院在线观看,六六影院电影,六六影院电视剧,免费影视">
+<meta property="og:title" content="六六影院_六六影院在线观看_六六影院电影电视剧免费">
+<meta property="og:description" content="六六影院高清影视在线观看，电影、电视剧、动漫、综艺一站式免费播放，多端流畅体验。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.liuliu-cinema.example/">
+<style>
+:root{
+  --brand:#e0455a;
+  --brand-2:#ff7a59;
+  --brand-dark:#b12a3f;
+  --ink:#1d1f2b;
+  --ink-2:#3c4057;
+  --muted:#6b7089;
+  --line:#e6e8f2;
+  --bg:#f5f6fb;
+  --card:#ffffff;
+  --accent:#2f6fed;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(29,31,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.container{width:92%;max-width:1180px;margin:0 auto}
+
+/* 顶部进度条 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));z-index:99}
+
+/* 头部 */
+header.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.35rem;font-weight:800;letter-spacing:.5px}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(224,69,90,.35);
+}
+.logo .brand-txt{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu-toggle{
+  margin-left:auto;display:none;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.42rem .65rem;font-size:1.05rem;color:var(--ink-2);
+}
+nav.main-nav{margin-left:auto}
+nav.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:10px;font-size:.95rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:#fdeef0;color:var(--brand-dark);outline:none}
+nav.main-nav a.active{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+.head-search{display:flex;align-items:center;gap:.4rem;background:#f2f3f9;border-radius:12px;padding:.35rem .6rem;border:1px solid transparent;transition:border .2s}
+.head-search:focus-within{border-color:var(--brand);background:#fff}
+.head-search input{border:none;background:transparent;outline:none;font-size:.9rem;color:var(--ink);width:8.5rem}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(224,69,90,.28),transparent 60%),
+    radial-gradient(760px 380px at 92% 0%,rgba(47,111,237,.22),transparent 62%),
+    linear-gradient(160deg,#151726 0%,#20233a 55%,#2b2140 100%);
+  color:#fff;padding:4.2rem 0 4.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.5;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  padding:.28rem .8rem;border-radius:999px;color:#ffd9df;
+}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);line-height:1.3;margin:.9rem 0 .7rem;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:#ff8a72}
+.hero p.lead{color:#c9cde0;font-size:1.02rem;margin:0 0 1.6rem;max-width:36rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border:none;border-radius:12px;
+  padding:.75rem 1.5rem;font-size:.96rem;font-weight:700;transition:transform .18s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 26px rgba(224,69,90,.42)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,69,90,.55)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.8rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.35rem;color:#fff}
+.hero-stats div span{font-size:.82rem;color:#aab0c9}
+.hero-poster{
+  border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.14);transform:rotate(1.2deg);
+}
+.hero-poster img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-poster figcaption{padding:.7rem .9rem;font-size:.85rem;color:#c9cde0;background:rgba(0,0,0,.35)}
+
+/* 通用区块 */
+section{padding:3.4rem 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.3rem,2.4vw,1.75rem);margin:0;position:relative;padding-left:.85rem}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:4px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+.sec-head p{margin:0;color:var(--muted);font-size:.92rem;max-width:34rem}
+
+/* 筛选标签 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;color:var(--ink-2);
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(224,69,90,.3)}
+
+/* 影片网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.1rem}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(29,31,43,.14);border-color:#ffd7dd}
+.card .thumb{position:relative;overflow:hidden;background:#e9ebf5}
+.card .thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .45s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .rate{
+  position:absolute;top:.6rem;right:.6rem;background:rgba(17,19,30,.78);color:#ffd166;
+  font-size:.78rem;font-weight:700;padding:.16rem .5rem;border-radius:8px;backdrop-filter:blur(4px);
+}
+.card .tagline{
+  position:absolute;left:.6rem;bottom:.6rem;background:rgba(224,69,90,.92);color:#fff;
+  font-size:.72rem;padding:.14rem .5rem;border-radius:7px;
+}
+.card-body{padding:.85rem .9rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card-body h3{font-size:1rem;margin:0;line-height:1.45}
+.card-body p{margin:0;font-size:.83rem;color:var(--muted);flex:1}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#8b90a8}
+.card-actions{display:flex;gap:.45rem;margin-top:.55rem}
+.mini-btn{
+  flex:1;border:1px solid var(--line);background:#fafbff;border-radius:9px;
+  padding:.34rem .3rem;font-size:.78rem;color:var(--ink-2);transition:all .2s;
+}
+.mini-btn:hover{background:#fdeef0;border-color:#ffc9d2;color:var(--brand-dark)}
+.mini-btn.liked{background:#fdeef0;border-color:#ffb3c0;color:var(--brand-dark);font-weight:700}
+.mini-btn.saved{background:#eaf1ff;border-color:#b9cdfa;color:var(--accent);font-weight:700}
+
+/* 特色介绍 */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.feature{
+  background:#fff;border-radius:var(--radius);padding:1.5rem 1.3rem;border:1px solid var(--line);
+  box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(29,31,43,.12)}
+.feature .ico{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;
+  background:linear-gradient(135deg,#ffe4e8,#ffe9df);color:var(--brand);margin-bottom:.9rem;
+}
+.feature h3{margin:0 0 .4rem;font-size:1.05rem}
+.feature p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* 阵容：排行列表 */
+.rank-list{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.rank-item{
+  display:flex;align-items:center;gap:.9rem;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.7rem .9rem;box-shadow:var(--shadow);transition:border-color .2s,transform .2s;
+}
+.rank-item:hover{border-color:#ffd0d8;transform:translateX(4px)}
+.rank-no{
+  width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;
+  font-weight:800;font-size:.9rem;color:#fff;background:linear-gradient(135deg,#9aa0bb,#7b81a0);
+}
+.rank-item:nth-child(1) .rank-no{background:linear-gradient(135deg,#e0455a,#ff7a59)}
+.rank-item:nth-child(2) .rank-no{background:linear-gradient(135deg,#ff8a4c,#ffb347)}
+.rank-item:nth-child(3) .rank-no{background:linear-gradient(135deg,#2f6fed,#5b9bff)}
+.rank-item img{width:54px;height:72px;object-fit:cover;border-radius:9px;flex:0 0 auto}
+.rank-item .r-info{flex:1;min-width:0}
+.rank-item .r-info strong{display:block;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-item .r-info span{font-size:.8rem;color:var(--muted)}
+
+/* 资讯 */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.news{
+  background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.news:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(29,31,43,.12)}
+.news img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.news-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.news-body .date{font-size:.78rem;color:var(--brand);font-weight:700;letter-spacing:.5px}
+.news-body h3{margin:0;font-size:1.02rem;line-height:1.5}
+.news-body p{margin:0;font-size:.88rem;color:var(--muted);flex:1}
+.read-more{align-self:flex-start;font-size:.85rem;font-weight:700;color:var(--accent);border:none;background:none;padding:0}
+.read-more:hover{text-decoration:underline}
+
+/* 文章详述 */
+.article-wrap{
+  background:#fff;border-radius:20px;padding:2rem 2.2rem;border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.article-wrap h2{margin-top:0;font-size:1.5rem}
+.article-wrap h3{font-size:1.1rem;margin:1.8rem 0 .5rem;color:var(--brand-dark)}
+.article-wrap p{color:var(--ink-2);font-size:.95rem}
+.article-meta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:1.2rem}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;
+  font-size:.97rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);flex:0 0 auto}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-a p{margin:0 0 1.1rem;font-size:.9rem;color:var(--muted)}
+
+/* 订阅 */
+.subscribe{
+  background:linear-gradient(135deg,#1d1f2b,#312850);border-radius:22px;color:#fff;
+  padding:2.4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+  box-shadow:0 20px 50px rgba(29,31,43,.28);
+}
+.subscribe h2{margin:0 0 .5rem;font-size:1.5rem}
+.subscribe p{margin:0;color:#c3c8dd;font-size:.94rem}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1;min-width:11rem;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);
+  color:#fff;border-radius:12px;padding:.72rem .9rem;font-size:.9rem;outline:none;
+}
+.sub-form input::placeholder{color:#b7bdd4}
+.sub-form input:focus{border-color:var(--brand-2);background:rgba(255,255,255,.16)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(29,31,43,.94);color:#fff;padding:.7rem 1.3rem;border-radius:12px;font-size:.9rem;
+  transition:all .3s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 页脚 */
+footer.site-foot{background:#161826;color:#a9aec6;padding:3rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.foot-grid h4{color:#fff;margin:0 0 .9rem;font-size:1rem}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;font-size:.88rem}
+.foot-grid a:hover{color:#ff9aa6}
+.foot-brand p{font-size:.88rem;line-height:1.9;margin:.8rem 0 0;color:#949ab5}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7f859e;
+}
+.kw-line{font-size:.82rem;color:#7f859e}
+.kw-line a{color:#9aa0bb}
+.kw-line a:hover{color:#ff9aa6}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:14px;
+  border:none;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  font-size:1.1rem;box-shadow:0 10px 24px rgba(224,69,90,.45);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:all .3s;z-index:60;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .hero-poster{transform:none;max-width:520px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .subscribe{grid-template-columns:1fr}
+  .rank-list{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:block}
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 26px rgba(29,31,43,.1);display:none;padding:.6rem 4% 1rem;
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;gap:.15rem}
+  nav.main-nav a{padding:.65rem .8rem}
+  .head-search{order:3;width:100%;margin-left:0}
+  .head-search input{width:100%}
+  .head-inner{flex-wrap:wrap;gap:.6rem}
+  .logo{margin-right:auto}
+  section{padding:2.5rem 0}
+  .article-wrap{padding:1.4rem 1.2rem}
+  .hero{padding:2.8rem 0 3rem}
+  .hero-stats{gap:1.2rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.85rem}
+  .card-body{padding:.7rem .75rem .85rem}
+  .card-actions{flex-direction:column}
+  .foot-grid{grid-template-columns:1fr}
+  .subscribe{padding:1.6rem}
+  .subscribe h2{font-size:1.25rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site-head">
+  <div class="container head-inner">
+    <a class="logo" href="#top" aria-label="六六影院首页">
+      <span class="logo-mark">66</span>
+      <span class="brand-txt">六六影院</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#library">影片库</a></li>
+        <li><a href="#why">平台优势</a></li>
+        <li><a href="#rank">热播榜</a></li>
+        <li><a href="#news">影视资讯</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="head-search">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="searchInput" placeholder="搜索影片名称" aria-label="搜索影片名称">
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">🎬 高清正版片源 · 多端同步</span>
+        <h1>六六影院 · 在线观看高清电影电视剧的<em>轻爽入口</em></h1>
+        <p class="lead">六六影院聚合华语电影、精品剧集、人气动漫与热播综艺，采用自适应码流技术，弱网环境也能稳定播放。无需繁琐注册，打开即看；片库每日更新，追剧进度自动记录，让你随时续上未完的剧情。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入影片库 →</a>
+          <a class="btn btn-ghost" href="#guide">查看观影指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>26,800+</strong><span>在库影片资源</span></div>
+          <div><strong>4K / HDR</strong><span>最高画质支持</span></div>
+          <div><strong>99.9%</strong><span>播放稳定性</span></div>
+        </div>
+      </div>
+      <figure class="hero-poster">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="六六影院首页展示的影视专题海报，呈现夜晚影院银幕光影氛围" loading="eager" width="900" height="562">
+        <figcaption>六六影院电影专题 · 每周策划精选片单</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 平台优势 -->
+  <section id="why">
+    <div class="container">
+      <div class="sec-head">
+        <h2>为什么选择六六影院</h2>
+        <p>从片源质量、播放体验到界面交互，六六影院在线观看的每一个细节都围绕“更快找到想看的片”来打磨。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="ico">⚡</div>
+          <h3>秒开播放引擎</h3>
+          <p>边缘节点就近分发，首帧加载平均不超过 1.2 秒。无论是六六影院电影还是六六影院电视剧，点开即播，拖动进度条也能迅速续播。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">🖼️</div>
+          <h3>多档清晰度自适应</h3>
+          <p>提供 480P 至 4K 多档码流，系统依据实时网速自动切换，地铁、室内 Wi-Fi、公共热点都能获得顺畅画面。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">📚</div>
+          <h3>精细分类索引</h3>
+          <p>按类型、地区、年份、热度多维筛选，动漫综艺与冷门佳作同样拥有独立入口，找片效率大幅提升。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">🔒</div>
+          <h3>清爽无干扰界面</h3>
+          <p>六六影院坚持简洁排版，播放页仅保留必要控件，让注意力回到内容本身，长时间观影也不易疲劳。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影片库 -->
+  <section id="library" style="background:linear-gradient(180deg,#f5f6fb,#eef0f8)">
+    <div class="container">
+      <div class="sec-head">
+        <h2>六六影院影片库精选</h2>
+        <p>使用标签快速筛选，点击卡片下方按钮可为喜欢的片子点赞或加入收藏，状态会即时保存。</p>
+      </div>
+      <div class="filters" role="group" aria-label="影片类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="movie" aria-pressed="false">电影</button>
+        <button class="chip" data-filter="tv" aria-pressed="false">电视剧</button>
+        <button class="chip" data-filter="anime" aria-pressed="false">动漫</button>
+        <button class="chip" data-filter="variety" aria-pressed="false">综艺</button>
+      </div>
+      <div class="grid" id="movieGrid">
+
+        <article class="card" data-cat="movie" data-title="长风渡海">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=70" alt="六六影院电影《长风渡海》海上冒险题材剧照" loading="lazy" width="600" height="800">
+            <span class="rate">8.9</span><span class="tagline">电影</span>
+          </div>
+          <div class="card-body">
+            <h3>长风渡海</h3>
+            <p>远洋科考队突遇气象异常，一场关于勇气与信念的航行在风暴中展开。</p>
+            <div class="card-meta"><span>冒险 / 2026</span><span>128分钟</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1268">👍 点赞 1268</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tv" data-title="云栖旧巷">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=70" alt="六六影院电视剧《云栖旧巷》都市生活剧照" loading="lazy" width="600" height="800">
+            <span class="rate">9.1</span><span class="tagline">电视剧</span>
+          </div>
+          <div class="card-body">
+            <h3>云栖旧巷</h3>
+            <p>三代人守着一间老式照相馆，在时代变迁中记录城市最真实的温度。</p>
+            <div class="card-meta"><span>都市 / 2026</span><span>全36集</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="2043">👍 点赞 2043</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="anime" data-title="星海织机">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=70" alt="六六影院动漫《星海织机》科幻动画风格海报" loading="lazy" width="600" height="800">
+            <span class="rate">8.7</span><span class="tagline">动漫</span>
+          </div>
+          <div class="card-body">
+            <h3>星海织机</h3>
+            <p>少女修复师与机械鲸灵的旅途，在星环轨道上寻找失落的旧日歌声。</p>
+            <div class="card-meta"><span>科幻 / 2026</span><span>全12话</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1584">👍 点赞 1584</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="variety" data-title="周末放映室">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=70" alt="六六影院综艺《周末放映室》录制现场剧照" loading="lazy" width="600" height="800">
+            <span class="rate">8.5</span><span class="tagline">综艺</span>
+          </div>
+          <div class="card-body">
+            <h3>周末放映室</h3>
+            <p>每期邀请三位创作者带来十分钟短片，现场观众即兴点评，笑点与泪点并存。</p>
+            <div class="card-meta"><span>真人秀 / 2026</span><span>每周六更新</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="964">👍 点赞 964</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie" data-title="第七块钟表">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=600&q=70" alt="六六影院电影《第七块钟表》悬疑题材氛围剧照" loading="lazy" width="600" height="800">
+            <span class="rate">9.3</span><span class="tagline">电影</span>
+          </div>
+          <div class="card-body">
+            <h3>第七块钟表</h3>
+            <p>修表匠接到一桩古怪订单，七块钟表指向同一个不存在的时刻。</p>
+            <div class="card-meta"><span>悬疑 / 2026</span><span>112分钟</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="3117">👍 点赞 3117</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tv" data-title="盐湖来信">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=600&q=70" alt="六六影院电视剧《盐湖来信》西部公路题材剧照" loading="lazy" width="600" height="800">
+            <span class="rate">8.8</span><span class="tagline">电视剧</span>
+          </div>
+          <div class="card-body">
+            <h3>盐湖来信</h3>
+            <p>一封迟到十二年的信，把邮递员重新带回白色盐湖与旧日约定。</p>
+            <div class="card-meta"><span>剧情 / 2026</span><span>全28集</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1795">👍 点赞 1795</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="anime" data-title="纸鸢物语">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=70" alt="六六影院动漫《纸鸢物语》治愈系手绘风海报" loading="lazy" width="600" height="800">
+            <span class="rate">8.6</span><span class="tagline">动漫</span>
+          </div>
+          <div class="card-body">
+            <h3>纸鸢物语</h3>
+            <p>老手艺人与放风筝的孩子们，在春日小镇上经历的一场温柔告别。</p>
+            <div class="card-meta"><span>治愈 / 2026</span><span>全24话</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1102">👍 点赞 1102</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="variety" data-title="深夜食堂谈">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=600&q=70" alt="六六影院综艺《深夜食堂谈》城市美食访谈剧照" loading="lazy" width="600" height="800">
+            <span class="rate">8.4</span><span class="tagline">综艺</span>
+          </div>
+          <div class="card-body">
+            <h3>深夜食堂谈</h3>
+            <p>一碗热汤面配一段人生故事，夜归人的心事在烟火气里慢慢化开。</p>
+            <div class="card-meta"><span>访谈 / 2026</span><span>全20期</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="876">👍 点赞 876</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p id="emptyTip" style="display:none;color:var(--muted);text-align:center;padding:1.6rem 0">没有找到匹配的影片，换个关键词再试试吧。</p>
+    </div>
+  </section>
+
+  <!-- 热播榜 -->
+  <section id="rank">
+    <div class="container">
+      <div class="sec-head">
+        <h2>六六影院热播榜</h2>
+        <p>根据近七日播放量与用户评分综合排序，每日更新一次。</p>
+      </div>
+      <div class="rank-list">
+        <div class="rank-item">
+          <span class="rank-no">1</span>
+          <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=200&q=60" alt="六六影院热播榜第一名《第七块钟表》海报缩略图" loading="lazy" width="200" height="266">
+          <div class="r-info"><strong>第七块钟表</strong><span>悬疑电影 · 评分 9.3 · 近七日播放 486 万</span></div>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">2</span>
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=200&q=60" alt="六六影院热播榜第二名《云栖旧巷》剧照缩略图" loading="lazy" width="200" height="266">
+          <div class="r-info"><strong>云栖旧巷</strong><span>都市电视剧 · 评分 9.1 · 近七日播放 412 万</span></div>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">3</span>
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=200&q=60" alt="六六影院热播榜第三名《长风渡海》海上场景缩略图" loading="lazy" width="200" height="266">
+          <div class="r-info"><strong>长风渡海</strong><span>冒险电影 · 评分 8.9 · 近七日播放 358 万</span></div>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">4</span>
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=200&q=60" alt="六六影院热播榜第四名《盐湖来信》公路剧照缩略图" loading="lazy" width="200" height="266">
+          <div class="r-info"><strong>盐湖来信</strong><span>剧情电视剧 · 评分 8.8 · 近七日播放 305 万</span></div>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">5</span>
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=200&q=60" alt="六六影院热播榜第五名《星海织机》科幻动画缩略图" loading="lazy" width="200" height="266">
+          <div class="r-info"><strong>星海织机</strong><span>科幻动漫 · 评分 8.7 · 近七日播放 271 万</span></div>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">6</span>
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=200&q=60" alt="六六影院热播榜第六名《纸鸢物语》手绘风缩略图" loading="lazy" width="200" height="266">
+          <div class="r-info"><strong>纸鸢物语</strong><span>治愈动漫 · 评分 8.6 · 近七日播放 236 万</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影视资讯 -->
+  <section id="news" style="background:linear-gradient(180deg,#eef0f8,#f5f6fb)">
+    <div class="container">
+      <div class="sec-head">
+        <h2>影视资讯与片单解读</h2>
+        <p>六六影院编辑部每周整理行业动态、新片观察与观众口碑，帮助你快速决策“今晚看什么”。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="六六影院影视资讯配图，影院座位与银幕光影" loading="lazy" width="800" height="450">
+          <div class="news-body">
+            <span class="date">2026-12-01</span>
+            <h3>冬季档观察：悬疑题材为何持续走热</h3>
+            <p>从《第七块钟表》的口碑曲线来看，观众对强情节、弱特效的中小成本悬疑作品接受度正在提升。这类影片在六六影院电影频道的完播率高于平均值 18%，说明紧凑叙事本身就是竞争力。</p>
+            <button class="read-more" data-msg="资讯全文将在客户端内展示">阅读全文 →</button>
+          </div>
+        </article>
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=800&q=70" alt="六六影院影视资讯配图，深夜厨房灯光与餐具" loading="lazy" width="800" height="450">
+          <div class="news-body">
+            <span class="date">2026-11-28</span>
+            <h3>慢综艺回归：观众在深夜节目里找什么</h3>
+            <p>《深夜食堂谈》以访谈加美食的组合拿下综艺榜前列。相比竞技类节目，观众更在意真实对话与安静氛围，六六影院综艺频道的夜间时段播放占比因此提升了近两成。</p>
+            <button class="read-more" data-msg="资讯全文将在客户端内展示">阅读全文 →</button>
+          </div>
+        </article>
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="六六影院影视资讯配图，星空与城市夜景" loading="lazy" width="800" height="450">
+          <div class="news-body">
+            <span class="date">2026-11-24</span>
+            <h3>国漫新作《星海织机》为何吸引成年观众</h3>
+            <p>画面质感之外，作品把“修复”作为核心母题，让科幻设定服务于情感表达。上线三周，六六影院动漫频道的弹幕讨论量突破新高，二刷率亦明显领先同类作品。</p>
+            <button class="read-more" data-msg="资讯全文将在客户端内展示">阅读全文 →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观影指南 / 文章 -->
+  <section id="guide">
+    <div class="container">
+      <article class="article-wrap">
+        <h2>六六影院在线观看指南：从找片到追剧的完整体验</h2>
+        <div class="article-meta">
+          <img class="avatar" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=120&q=60" alt="六六影院编辑部编辑头像" loading="lazy" width="120" height="120">
+          <span>六六影院编辑组</span><span>·</span><span>2026-12-03</span><span>·</span><span>约 6 分钟阅读</span>
+        </div>
+
+        <p>很多人第一次打开六六影院，最直观的感受是页面清爽、路径短。这并非偶然，而是围绕“减少操作步骤”这一目标反复调整后的结果。作为一款面向普通观众的影视平台，六六影院把首页、分类、搜索和播放四条主链路压缩到最简，用户在三次点击内即可进入正片。</p>
+
+        <h3>一、如何快速找到想看的内容</h3>
+        <p>六六影院提供三种找片方式。其一是顶部搜索框，支持按片名直接匹配，输入关键词后列表会实时过滤，无需等待页面刷新；其二是影片库的标签筛选，电影、电视剧、动漫、综艺四个入口各自独立，配合热度与年份信息，能迅速收敛选择范围；其三是热播榜，适合没有明确目标、只想找一部不踩雷作品的用户。</p>
+        <p>值得一提的是，当筛选条件过窄导致没有结果时，六六影院会给出明确提示，而不是留下一片空白。这种细节对移动端用户尤其友好——小屏幕上反复翻页的成本很高，一次准确反馈能省下大量时间。</p>
+
+        <h3>二、播放体验与画质选择</h3>
+        <p>进入播放页后，系统会默认使用与当前网络匹配的清晰度。若你在 Wi-Fi 环境下，建议手动切换到 1080P 或更高档位；在移动网络环境，保持自动模式即可避免频繁缓冲。六六影院电影资源普遍提供多档码流，电视剧则按集分发，单片体积更小，加载也更快。</p>
+        <p>播放器的进度记忆功能会保留每部作品的观看位置，换设备登录后可以继续。对于连载中的剧集，六六影院电视剧频道会在新集上线时给出提示，追更不必再靠记忆或手动搜索。</p>
+
+        <h3>三、收藏与评论的使用建议</h3>
+        <p>收藏按钮位于每张影片卡片的右下角，点击后变为蓝色实心状态，表示已经加入个人片单。点赞则是公开数据，反映作品在社区中的即时热度。对于还在犹豫的观众，可以先看热播榜评分，再结合资讯板块的口碑解读，判断是否符合自己的口味。</p>
+        <p>评论功能支持展开与收起，默认只显示前两条高赞内容，展开后可查看完整讨论。这种方式既保证了页面整洁，也让想深入了解的观众有足够信息。六六影院鼓励理性讨论，围绕剧情、演技、镜头语言展开的评论会获得更高的展示权重。</p>
+
+        <h3>四、多端适配与观影环境</h3>
+        <p>六六影院采用响应式布局，手机、平板与桌面浏览器共用同一套内容体系。页面元素通过百分比与弹性网格伸缩，图片设置最大宽度限制，不会出现横向滚动条或内容溢出。在竖屏手机上，影片卡片会自动缩减为一列到两列，按钮尺寸同步放大，方便单手操作。</p>
+        <p>若在夜间观看，建议开启系统深色模式或调低屏幕亮度；户外强光环境下则可以提高画面亮度补偿，保证暗部细节可见。这些小技巧能显著提升长时段观影的舒适度。</p>
+
+        <h3>五、内容更新节奏</h3>
+        <p>六六影院电影板块保持每周上新，电视剧紧随播出档期同步，动漫与综艺按各自更新周期推送。片库规模持续扩大，目前覆盖来自多个地区的作品，类型涵盖动作、剧情、喜剧、爱情、科幻、纪录片与动画等。平台会定期清理失效资源，保证每一个条目都能正常打开。</p>
+        <p>如果你希望系统化地安排观影，可以每周固定一个时间段浏览热播榜与资讯解读，再挑出两到三部放入收藏夹。这样既避免选择困难，也能让追剧节奏更从容。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+        <p>关于六六影院在线观看的高频疑问，点击问题即可展开答案。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">六六影院需要注册才能观看吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>浏览与播放均无需注册，打开页面即可直接进入内容。注册主要用于跨设备同步收藏与观看记录，如果你习惯在手机和电脑之间切换，建议创建一个账号以获得连续体验。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么有些影片的画质会自动变化？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>这是自适应码流在起作用。系统根据实时带宽自动选择清晰度，以避免卡顿。你可以在播放器右下角手动锁定清晰度，锁定后不再自动切换，但需要确保网络足够稳定。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">六六影院的片源会定期更新吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>会的。电影板块每周上新，电视剧跟随播出档期，动漫与综艺按各自周期更新。同时平台会清理失效条目，保证片库中每个内容都能正常播放。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">使用手机观看时流量消耗大吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>取决于所选择的清晰度。480P 每小时约消耗 300MB 左右，1080P 则明显更高。建议在移动网络下保持自动模式，或手动选择较低档位，以平衡画质与流量。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">找不到某部影片怎么办？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>可以尝试更换关键词，或使用影片库的标签筛选按类型、年份缩小范围。如果仍然没有结果，说明该内容暂未收录，可以通过页面底部的反馈入口提交片名，平台会记录需求并在后续更新中优先考虑。</p></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section>
+    <div class="container">
+      <div class="subscribe">
+        <div>
+          <h2>订阅每周精选片单</h2>
+          <p>留下邮箱，每周五收到六六影院编辑部整理的新片推荐与口碑榜单，退订同样方便。</p>
+        </div>
+        <form class="sub-form" id="subForm">
+          <input type="email" id="subEmail" placeholder="你的邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>六六影院</h4>
+        <p>六六影院是一家专注高清影视在线观看的综合平台，覆盖电影、电视剧、动漫与综艺。我们坚持清爽界面与稳定播放，让每一次打开都物有所值。</p>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#library">六六影院电影</a></li>
+          <li><a href="#library">六六影院电视剧</a></li>
+          <li><a href="#library">动漫画质精选</a></li>
+          <li><a href="#library">热播综艺</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用帮助</h4>
+        <ul>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#rank">热播榜说明</a></li>
+          <li><a href="#news">资讯与片单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#why">平台介绍</a></li>
+          <li><a href="#guide">内容更新</a></li>
+          <li><a href="#faq">反馈建议</a></li>
+          <li><a href="#top">返回首页</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 六六影院 · 高清影视在线观看平台</span>
+      <span class="kw-line">相关词：<a href="#library">六六影院在线观看</a> · <a href="#library">六六影院免费电影</a> · <a href="#library">六六影院电视剧</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "六六影院",
+  "alternateName": "六六影院在线观看",
+  "url": "https://www.liuliu-cinema.example/",
+  "description": "六六影院是专注高清影视在线观看的平台，提供电影、电视剧、动漫综艺免费播放。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.liuliu-cinema.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "六六影院"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "六六影院需要注册才能观看吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "浏览与播放均无需注册，打开页面即可直接进入内容。注册主要用于跨设备同步收藏与观看记录。"}
+    },
+    {
+      "@type": "Question",
+      "name": "为什么有些影片的画质会自动变化？",
+      "acceptedAnswer": {"@type": "Answer", "text": "这是自适应码流在起作用，系统根据实时带宽自动选择清晰度以避免卡顿，也可手动锁定清晰度。"}
+    },
+    {
+      "@type": "Question",
+      "name": "六六影院的片源会定期更新吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "会的，电影每周上新，电视剧跟随播出档期，动漫与综艺按各自周期更新，并定期清理失效条目。"}
+    }
+  ]
+}
+</script>
+
+<script>
+// 顶部进度条
+var progress = document.getElementById('progress');
+window.addEventListener('scroll', function(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  var s = h > 0 ? (window.scrollY / h) * 100 : 0;
+  progress.style.width = s + '%';
+  var toTop = document.getElementById('toTop');
+  if(window.scrollY > 400){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+}, {passive:true});
+
+document.getElementById('toTop').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// 移动端导航折叠
+var menuToggle = document.getElementById('menuToggle');
+var mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', function(){
+  var open = mainNav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+mainNav.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){
+    if(window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+    mainNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+    a.classList.add('active');
+  });
+});
+
+// Toast
+var toastEl = document.getElementById('toast');
+var toastTimer;
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+}
+
+// 标签筛选
+var chips = document.querySelectorAll('.chip');
+var cards = Array.prototype.slice.call(document.querySelectorAll('#movieGrid .card'));
+var emptyTip = document.getElementById('emptyTip');
+function applyFilter(cat){
+  var visible = 0;
+  cards.forEach(function(c){
+    var show = (cat === 'all') || (c.getAttribute('data-cat') === cat);
+    c.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+  emptyTip.style.display = visible === 0 ? 'block' : 'none';
+}
+chips.forEach(function(chip){
+  chip.addEventListener('click', function(){
+    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    chip.setAttribute('aria-pressed','true');
+    applyFilter(chip.getAttribute('data-filter'));
+  });
+});
+
+// 搜索过滤
+var searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', function(){
+  var kw = searchInput.value.trim().toLowerCase();
+  var visible = 0;
+  cards.forEach(function(c){
+    var title = (c.getAttribute('data-title') || '').toLowerCase();
+    var cat = c.getAttribute('data-cat') || '';
+    var catMap = {movie:'电影', tv:'电视剧', anime:'动漫', variety:'综艺'};
+    var text = title + ' ' + (catMap[cat] || '');
+    var show = kw === '' || text.indexOf(kw) !== -1;
+    c.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+  emptyTip.style.display = visible === 0 ? 'block' : 'none';
+});
+
+// 点赞
+document.querySelectorAll('.like-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var base = parseInt(btn.getAttribute('data-count'), 10);
+    var liked = btn.classList.toggle('liked');
+    var num = liked ? base + 1 : base;
+    btn.textContent = '👍 点赞 ' + num;
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+  });
+});
+
+// 收藏
+document.querySelectorAll('.save-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var saved = btn.classList.toggle('saved');
+    btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    showToast(saved ? '已加入我的片单' : '已从片单移除');
+  });
+});
+
+// FAQ 展开折叠
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click', function(){
+    var item = q.parentElement;
+    var ans = item.querySelector('.faq-a');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(it){
+      if(it !== item){
+        it.classList.remove('open');
+        it.querySelector('.faq-a').style.maxHeight = '0px';
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      }
+    });
+    if(isOpen){
+      item.classList.remove('open');
+      ans.style.maxHeight = '0px';
+      q.setAttribute('aria-expanded','false');
+    }else{
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+      q.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
+// 阅读全文提示
+document.querySelectorAll('.read-more').forEach(function(b){
+  b.addEventListener('click', function(){
+    showToast(b.getAttribute('data-msg') || '已记录');
+  });
+});
+
+// 订阅表单
+document.getElementById('subForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = document.getElementById('subEmail').value.trim();
+  if(!email || email.indexOf('@') === -1){
+    showToast('请输入有效的邮箱地址');
+    return;
+  }
+  document.getElementById('subEmail').value = '';
+  showToast('订阅成功，每周五为你推送精选片单');
+});
+
+window.addEventListener('resize', function(){
+  document.querySelectorAll('.faq-item.open .faq-a').forEach(function(a){
+    a.style.maxHeight = a.scrollHeight + 'px';
+  });
+});
+</script>
+</body>
+</html>
